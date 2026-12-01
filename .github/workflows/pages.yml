@@ -23,6 +23,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Comprobar que los días cifrados se pueden descifrar (solo cuenta archivos)
+        env:
+          DIAS_KEY: ${{ secrets.DIAS_KEY }}
+        run: |
+          for f in bloqueados/*.enc; do
+            n=$(openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:DIAS_KEY -in "$f" | tar -tz | wc -l)
+            echo "$(basename "$f"): descifrado OK, $n entradas"
+          done
       - name: Armar el sitio (descifra solo los días que ya llegaron)
         env:
           DIAS_KEY: ${{ secrets.DIAS_KEY }}
