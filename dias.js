@@ -9,14 +9,20 @@
 
 window.DIAS = {
   1: {
-    titulo: "Empieza la cuenta regresiva",
+    titulo: "Nuestra primera cita",
     carta: `Buen día, canim 💗
 
-Hoy es 1 de diciembre y esto es lo que estuve armando a escondidas: un sobre por mañana hasta Nochebuena.
+Hoy es 1 de diciembre y esto es lo que estuve armando a escondidas: un sobre por mañana hasta Nochebuena. Y para arrancar, lo mejor es empezar por el principio.
 
-Hice cuentas. Nos conocimos el 8 de agosto, salimos por primera vez el sábado 30 y desde el 23 de octubre soy oficialmente tu novio. En todo este tiempo ya van más de 230.000 mensajes entre los dos, y todavía me quedo corto contándote cosas.
+Sábado 30 de agosto de 2025. Nuestra primera cita fue ir a verte jugar al hockey, que sé que lo amás. Después, tus padres nos dejaron en Portones.
 
-Cada día va a haber algo distinto: una carta, fotos nuestras, algo para escuchar, alguna sorpresa. Hoy arranco con unas fotos de cuando todo recién empezaba.
+Fuimos a un parque que quedaba cerca. Nos quedamos mirando a unos nenes jugar y hablamos de nuestras cosas. Te dolía la espalda, o las rodillas (siempre te duele algo, y yo todavía no sabía dónde me estaba metiendo 😂). Te ofrecí mis piernas para que te sentaras, aceptaste, y ahí, en ese parque, nos dimos nuestro primer beso.
+
+Después nos fuimos de la mano al Mac de Portones y pedimos papas a lo bobo, como dos gorditos, y al final ni las pudimos terminar.
+
+Es una noche que amo con toda mi alma, y me encantó pasar esa primera tarde así, con mi canim, mi tiquita, mi Mili.
+
+Desde entonces ya van más de 230.000 mensajes entre los dos, y todavía me quedo corto contándote cosas.
 
 Que empiece la cuenta regresiva.`,
     fotos: [
