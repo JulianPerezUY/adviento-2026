@@ -10,18 +10,19 @@
 window.DIAS = {
   1: {
     titulo: "Empieza la cuenta regresiva",
-    carta: `Mili:
+    carta: `Buen día, canim 💗
 
-BORRADOR — reemplazar con tus palabras.
+Hoy es 1 de diciembre y esto es lo que estuve armando a escondidas: un sobre por mañana hasta Nochebuena.
 
-Hoy arranca diciembre y se me ocurrió que una sola Navidad no alcanzaba, así que te armé 24 mañanas.
+Hice cuentas. Nos conocimos el 8 de agosto, salimos por primera vez el sábado 30 y desde el 23 de octubre soy oficialmente tu novio. En todo este tiempo ya van más de 230.000 mensajes entre los dos, y todavía me quedo corto contándote cosas.
 
-Cada día vas a encontrar un sobre nuevo acá: a veces una carta, a veces fotos nuestras, a veces algo para escuchar, y alguna que otra sorpresa.
-
-Ya llevamos más de un año juntos y todavía me pasa que quiero contarte todo primero a vos.
+Cada día va a haber algo distinto: una carta, fotos nuestras, algo para escuchar, alguna sorpresa. Hoy arranco con unas fotos de cuando todo recién empezaba.
 
 Que empiece la cuenta regresiva.`,
-    // fotos: ["media/dia01-1.jpg"],
-    // cancion: "https://open.spotify.com/track/...",
+    fotos: [
+      { src: "media/dia01-3.jpg", pie: "Septiembre 2025" },
+      { src: "media/dia01-1.jpg", pie: "24 de septiembre" },
+      { src: "media/dia01-2.jpg", pie: "24 de septiembre" },
+    ],
   },
 };
