@@ -168,7 +168,9 @@
   .fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   .polaroid { background: #fff; padding: 8px 8px 30px; box-shadow: 0 6px 16px rgba(0,0,0,.2); transform: rotate(var(--r, -1.5deg)); }
   .polaroid:nth-child(even) { --r: 1.8deg; }
-  .polaroid img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; }
+  .fotos { align-items: start; grid-auto-flow: dense; }
+  .polaroid.ancha { grid-column: 1 / -1; }
+  .polaroid img { width: 100%; height: auto; display: block; }
   .polaroid figcaption { font-family: "Dancing Script", cursive; text-align: center; font-size: 1.1rem; margin-top: 6px; }
   audio { width: 100%; }
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
@@ -331,6 +333,11 @@
       <div class="titulo-vale">${esc(d.vale.titulo || d.vale)}</div>${d.vale.detalle ? `<div class="detalle">${esc(d.vale.detalle)}</div>` : ""}</div>`;
     if (d.firma !== "") html += `<div class="firma">${esc(d.firma || "Te amo ❤")}</div>`;
     carta.innerHTML = html;
+    // las fotos apaisadas (anchas) ocupan todo el ancho, sin recortarlas
+    carta.querySelectorAll(".polaroid img").forEach(img => {
+      const marcar = () => { if (img.naturalWidth > img.naturalHeight * 1.2) img.closest(".polaroid").classList.add("ancha"); };
+      img.complete ? marcar() : img.addEventListener("load", marcar);
+    });
     carta.querySelector(".cerrar").onclick = cerrar;
     velo.classList.add("visible");
     document.body.style.overflow = "hidden";
