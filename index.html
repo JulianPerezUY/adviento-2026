@@ -317,7 +317,8 @@
     if (d.fotos && d.fotos.length) {
       html += `<div class="bloque fotos">` + d.fotos.map(f => {
         const src = typeof f === "string" ? f : f.src, pie = typeof f === "string" ? "" : (f.pie || "");
-        return `<figure class="polaroid"><img src="${esc(src)}" alt="${esc(pie || "Foto nuestra")}" loading="lazy">${pie ? `<figcaption>${esc(pie)}</figcaption>` : ""}</figure>`;
+        const grande = typeof f === "object" && f.grande;
+        return `<figure class="polaroid${grande ? " ancha" : ""}"><img src="${esc(src)}" alt="${esc(pie || "Foto nuestra")}" loading="lazy">${pie ? `<figcaption>${esc(pie)}</figcaption>` : ""}</figure>`;
       }).join("") + `</div>`;
     }
     if (d.videos && d.videos.length) {
@@ -333,11 +334,6 @@
       <div class="titulo-vale">${esc(d.vale.titulo || d.vale)}</div>${d.vale.detalle ? `<div class="detalle">${esc(d.vale.detalle)}</div>` : ""}</div>`;
     if (d.firma !== "") html += `<div class="firma">${esc(d.firma || "Te amo ❤")}</div>`;
     carta.innerHTML = html;
-    // las fotos apaisadas (anchas) ocupan todo el ancho, sin recortarlas
-    carta.querySelectorAll(".polaroid img").forEach(img => {
-      const marcar = () => { if (img.naturalWidth > img.naturalHeight * 1.2) img.closest(".polaroid").classList.add("ancha"); };
-      img.complete ? marcar() : img.addEventListener("load", marcar);
-    });
     carta.querySelector(".cerrar").onclick = cerrar;
     velo.classList.add("visible");
     document.body.style.overflow = "hidden";
