@@ -10,21 +10,21 @@
 window.DIAS = {
   1: {
     titulo: "Nuestra primera cita",
-    carta: `Buen día, canim 💗
+    carta: `Buen día, mi canim 💗
 
-Hoy es 1 de diciembre y esto es lo que estuve armando a escondidas: un sobre por mañana hasta Nochebuena. Y para arrancar, lo mejor es empezar por el principio.
+Hoy es 1 de diciembre y empiezan 24 mañanas pensadas solo para vos: un sobre por día, hasta Nochebuena. Y para arrancar, quise volver al principio de todo.
 
-Sábado 30 de agosto de 2025. Nuestra primera cita fue ir a verte jugar al hockey, que sé que lo amás. Después, tus padres nos dejaron en Portones.
+Sábado 30 de agosto de 2025. Nuestra primera cita fue ir a verte jugar al hockey, eso que sé que amás con toda el alma. Después, tus padres nos dejaron en Portones, y ahí empezó la parte que nunca me voy a olvidar.
 
-Fuimos a un parque que quedaba cerca. Nos quedamos mirando a unos nenes jugar y hablamos de nuestras cosas. Te dolía la espalda, o las rodillas (siempre te duele algo, y yo todavía no sabía dónde me estaba metiendo 😂). Te ofrecí mis piernas para que te sentaras, aceptaste, y ahí, en ese parque, nos dimos nuestro primer beso.
+Fuimos a un parque que quedaba cerca. Nos quedamos mirando a unos nenes jugar y hablamos de nuestras cosas, sin apuro, como si lo único importante fuera estar ahí. Te dolía la espalda, o las rodillas (siempre te duele algo, y yo todavía no sabía dónde me estaba metiendo 😂, aunque hoy me volvería a meter mil veces). Te ofrecí mis piernas para que te sentaras, aceptaste, y ahí, en ese parque, nos dimos nuestro primer beso.
 
-Después nos fuimos de la mano al Mac de Portones y pedimos papas a lo bobo, como dos gorditos, y al final ni las pudimos terminar.
+Después nos fuimos de la mano al Mac de Portones y pedimos papas a lo bobo, como dos gorditos felices, y al final ni las pudimos terminar. Pero no importaba: yo solo quería que esa tarde no se terminara.
 
-Es una noche que amo con toda mi alma, y me encantó pasar esa primera tarde así, con mi canim, mi tiquita, mi Mili.
+Es una noche que amo con toda mi alma. Gracias por regalarme esa primera tarde, mi canim, mi tiquita, mi Mili.
 
-Desde entonces ya van más de 230.000 mensajes entre los dos, y todavía me quedo corto contándote cosas.
+Desde ese día ya van más de 230.000 mensajes entre los dos, y todavía siento que me quedo corto para decirte todo lo que me hacés sentir.
 
-Que empiece la cuenta regresiva.`,
+Que empiece la cuenta regresiva. Te amo.`,
     fotos: [
       { src: "media/dia01-3.jpg", pie: "Septiembre 2025" },
       { src: "media/dia01-1.jpg", pie: "24 de septiembre" },

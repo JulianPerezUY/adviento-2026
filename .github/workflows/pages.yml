@@ -1,0 +1,43 @@
+name: Publicar calendario
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 8:00 en Uruguay = 11:00 UTC. Se reintenta cada 5 minutos por si GitHub se demora.
+    - cron: "*/5 11 * * *"
+    - cron: "30 12 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar el sitio (descifra solo los días que ya llegaron)
+        env:
+          DIAS_KEY: ${{ secrets.DIAS_KEY }}
+        run: bash build.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
