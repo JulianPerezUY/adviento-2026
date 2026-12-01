@@ -217,7 +217,8 @@
 
   // Para probar: ?hoy=2026-12-05 simula otra fecha
   const param = new URLSearchParams(location.search).get("hoy");
-  const hoy = param ? new Date(param + "T09:00:00") : new Date();
+  const HORA_APERTURA = 8; // los sobres se abren a las 8:00 de la mañana
+  const hoy = param ? new Date(param.includes("T") ? param : param + "T09:00:00") : new Date();
   const DIAS = window.DIAS || {};
   const LS = "mili-adviento-abiertos";
   const abiertos = new Set(JSON.parse(localStorage.getItem(LS) || "[]"));
@@ -251,19 +252,26 @@
   // --- grilla ---
   const grilla = document.getElementById("grilla");
   const fechaDia = n => new Date(ANIO, 11, n);
+  const horaApertura = n => new Date(ANIO, 11, n, HORA_APERTURA, 0, 0);
+
+  // Si la página queda abierta, se recarga sola cuando llega la próxima hora de apertura.
+  if (!param) {
+    const proxima = Array.from({ length: TOTAL }, (_, i) => horaApertura(i + 1)).find(d => d > hoy);
+    if (proxima) setTimeout(() => { if (!document.getElementById("velo").classList.contains("visible")) location.reload(); }, Math.min(proxima - hoy + 1000, 2147483000));
+  }
   const faltan = n => Math.ceil((fechaDia(n) - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / 864e5);
 
   for (let n = 1; n <= TOTAL; n++) {
     const b = document.createElement("button");
     b.className = "sobre";
-    const llego = faltan(n) <= 0;
+    const llego = hoy >= horaApertura(n);
     const tiene = !!DIAS[n];
     const disponible = llego && tiene;
     let estado = "";
     if (!llego) {
       b.classList.add("bloqueado");
       const f = faltan(n);
-      estado = f === 1 ? "mañana" : `en ${f} días`;
+      estado = f <= 0 ? `hoy a las ${HORA_APERTURA}:00` : f === 1 ? "mañana" : `en ${f} días`;
       b.setAttribute("aria-label", `Día ${n}, se abre ${estado}`);
     } else if (!tiene) {
       b.classList.add("bloqueado");
