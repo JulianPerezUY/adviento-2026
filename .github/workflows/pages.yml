@@ -5,9 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # 8:00 en Uruguay = 11:00 UTC. Se reintenta cada 5 minutos por si GitHub se demora.
-    - cron: "*/5 11 * * *"
-    - cron: "30 12 * * *"
+    # 8:00 en Uruguay = 11:00 UTC. GitHub a veces demora o salta ejecuciones programadas,
+    # así que se reintenta cada 5 minutos entre las 8:00 y las 9:55 (Uruguay) y cada media hora el resto del día.
+    - cron: "*/5 11-12 * * *"
+    - cron: "15,45 * * * *"
 
 permissions:
   contents: read
