@@ -20,7 +20,7 @@ shopt -s nullglob
 for f in bloqueados/*.enc; do
   n="$(basename "$f" .enc)"
   reveal="$(date -d "2026-12-$n 08:00:00 -0300" +%s)"
-  if [ "$NOW" -ge "$reveal" ]; then
+  if [ "$NOW" -ge "$reveal" ] || { [ -f revelados-antes.txt ] && grep -qx "$n" revelados-antes.txt; }; then
     tmp="$(mktemp -d)"
     openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:DIAS_KEY -in "$f" | tar -xz -C "$tmp"
     printf '\n' >> "$OUT/dias.js"
