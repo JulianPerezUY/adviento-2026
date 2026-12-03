@@ -330,8 +330,8 @@
     }
     if (d.audio) html += `<div class="bloque"><div class="etiqueta">🎙️ ${esc(d.audioTitulo || "Escuchame")}</div><audio controls preload="none" src="${esc(d.audio)}"></audio></div>`;
     if (d.cancion) html += `<div class="bloque"><div class="etiqueta">🎵 ${esc(d.cancionTitulo || "Nuestra canción")}</div>${embedCancion(d.cancion)}</div>`;
-    if (d.vale) html += `<div class="bloque vale"><span class="tijera">✂</span><div class="etiqueta">Vale por</div>
-      <div class="titulo-vale">${esc(d.vale.titulo || d.vale)}</div>${d.vale.detalle ? `<div class="detalle">${esc(d.vale.detalle)}</div>` : ""}</div>`;
+    if (d.vale) for (const v of [].concat(d.vale)) html += `<div class="bloque vale"><span class="tijera">✂</span><div class="etiqueta">Vale por</div>
+      <div class="titulo-vale">${esc(v.titulo || v)}</div>${v.detalle ? `<div class="detalle">${esc(v.detalle)}</div>` : ""}</div>`;
     if (d.firma !== "") html += `<div class="firma">${esc(d.firma || "Te amo ❤")}</div>`;
     carta.innerHTML = html;
     carta.querySelector(".cerrar").onclick = cerrar;
