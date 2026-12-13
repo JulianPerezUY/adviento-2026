@@ -190,6 +190,13 @@
   .vale .detalle { font-style: italic; margin-top: 4px; }
   .vale .tijera { position: absolute; top: -13px; left: 16px; background: var(--papel); padding: 0 6px; font-size: 1rem; }
 
+.juego .pregunta { font-size: 1.22rem; font-weight: 600; margin: 18px 0 8px; }
+  .juego .opcion { display: block; width: 100%; margin-top: 8px; padding: 10px 14px; text-align: left; font: inherit; font-size: 1.12rem; color: var(--tinta); background: #fff7ea; border: 1px solid var(--vino); border-radius: 8px; cursor: pointer; }
+  .juego .opcion.bien { background: var(--vino); color: #fff7ea; }
+  .juego .opcion.mal { opacity: .4; text-decoration: line-through; }
+  .juego .opcion:disabled { cursor: default; }
+  .juego .respuesta { font-style: italic; margin-top: 8px; min-height: 1.4em; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before { animation: none !important; transition: none !important; }
   }
@@ -330,11 +337,34 @@
     }
     if (d.audio) html += `<div class="bloque"><div class="etiqueta">🎙️ ${esc(d.audioTitulo || "Escuchame")}</div><audio controls preload="none" src="${esc(d.audio)}"></audio></div>`;
     if (d.cancion) html += `<div class="bloque"><div class="etiqueta">🎵 ${esc(d.cancionTitulo || "Nuestra canción")}</div>${embedCancion(d.cancion)}</div>`;
+    // juego: [{ pregunta, opciones, correcta, bien, mal }]; el premio aparece al acertar todas
+    if (d.juego) html += `<div class="bloque juego">` + d.juego.map((q, i) =>
+      `<div data-q="${i}"><div class="pregunta">${esc(q.pregunta)}</div>` +
+      q.opciones.map((o, j) => `<button type="button" class="opcion" data-o="${j}">${esc(o)}</button>`).join("") +
+      `<div class="respuesta" aria-live="polite"></div></div>`).join("") + `<div class="respuesta marcador">Vas 0 de ${d.juego.length}</div></div>`;
+    if (d.premio) html += `<div class="bloque vale" id="premio" hidden><span class="tijera">✂</span><div class="etiqueta">Ganaste un vale por</div>
+      <div class="titulo-vale">${esc(d.premio.titulo)}</div><div class="detalle">${esc(d.premio.detalle || "")}</div></div>`;
     if (d.vale) for (const v of [].concat(d.vale)) html += `<div class="bloque vale"><span class="tijera">✂</span><div class="etiqueta">Vale por</div>
       <div class="titulo-vale">${esc(v.titulo || v)}</div>${v.detalle ? `<div class="detalle">${esc(v.detalle)}</div>` : ""}</div>`;
     if (d.firma !== "") html += `<div class="firma">${esc(d.firma || "Te amo ❤")}</div>`;
     carta.innerHTML = html;
     carta.querySelector(".cerrar").onclick = cerrar;
+    let aciertos = 0;
+    carta.querySelectorAll(".juego [data-q]").forEach(bloque => {
+      const q = d.juego[bloque.dataset.q], botones = bloque.querySelectorAll(".opcion");
+      botones.forEach(op => op.onclick = () => {
+        const ok = Number(op.dataset.o) === q.correcta;
+        bloque.querySelector(".respuesta").textContent = ok ? q.bien : q.mal;
+        op.classList.add(ok ? "bien" : "mal");
+        op.disabled = true;
+        if (!ok) return;
+        botones.forEach(b => b.disabled = true);
+        const premio = carta.querySelector("#premio");
+        aciertos++;
+        carta.querySelector(".marcador").textContent = `Vas ${aciertos} de ${d.juego.length}`;
+        if (aciertos === d.juego.length && premio) { premio.hidden = false; premio.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      });
+    });
     velo.classList.add("visible");
     document.body.style.overflow = "hidden";
     carta.querySelector(".cerrar").focus();
