@@ -277,7 +277,7 @@
   for (let n = 1; n <= TOTAL; n++) {
     const b = document.createElement("button");
     b.className = "sobre";
-    const llego = hoy >= horaApertura(n);
+    const llego = hoy >= horaApertura(n) || !!DIAS[n]?.yaAbierto; // yaAbierto: se adelantó a pedido
     const tiene = !!DIAS[n];
     const disponible = llego && tiene;
     let estado = "";
