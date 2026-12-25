@@ -197,6 +197,40 @@
   .juego .opcion:disabled { cursor: default; }
   .juego .respuesta { font-style: italic; margin-top: 8px; min-height: 1.4em; }
 
+  /* ---------- corazones, llave y caja ---------- */
+  .contador {
+    position: fixed; z-index: 5;
+    top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px);
+    display: flex; align-items: center; gap: 8px; padding: 6px 14px;
+    border: 1px solid rgba(230,194,122,.5); border-radius: 999px;
+    background: rgba(26,13,20,.88); box-shadow: var(--sombra);
+    font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .contador i { font-style: normal; color: #e8536f; font-size: 1.3rem; }
+  .contador.pum { animation: pum .45s ease; }
+  @keyframes pum { 40% { transform: scale(1.3); } }
+  .vuela { position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; font-size: 2.6rem; line-height: 1; color: #e8536f; text-shadow: 0 0 16px rgba(232,83,111,.8); }
+  .llave {
+    position: fixed; z-index: 5;
+    top: calc(env(safe-area-inset-top, 0px) + 62px); right: calc(env(safe-area-inset-right, 0px) + 10px);
+    width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--oro);
+    background: var(--vino); font-size: 1.8rem; cursor: pointer;
+    box-shadow: 0 0 24px rgba(230,194,122,.7);
+    animation: llega .9s cubic-bezier(.2,1.6,.4,1), latido 1.6s ease-in-out .9s infinite;
+  }
+  @keyframes llega { from { transform: scale(0) rotate(-200deg); } }
+  .cofre {
+    position: relative; z-index: 1; display: block;
+    width: calc(100% - 32px); max-width: 520px; margin: 0 auto 56px; padding: 26px 22px;
+    border: 2px solid var(--oro); border-radius: 14px;
+    background: linear-gradient(160deg, var(--vino), #3a0f1c); box-shadow: var(--sombra);
+    color: var(--oro-suave); font: inherit; font-size: 1.15rem; text-align: center;
+  }
+  .cofre .icono { display: block; font-size: 2.8rem; margin-bottom: 8px; }
+  .cofre.lista { cursor: pointer; box-shadow: 0 0 30px rgba(230,194,122,.6); }
+  .cofre.abierta { background: var(--papel); color: var(--tinta); font-family: "Dancing Script", cursive; font-size: 1.8rem; line-height: 1.45; animation: subir .7s cubic-bezier(.2,.8,.2,1); }
+  [hidden] { display: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before { animation: none !important; transition: none !important; }
   }
@@ -204,6 +238,9 @@
 </head>
 <body>
 <canvas id="nieve" aria-hidden="true"></canvas>
+
+<div class="contador" id="contador" role="status" aria-label="Corazones juntados"><i aria-hidden="true">❤</i><span id="cuenta">0 / 24</span></div>
+<button type="button" class="llave" id="llave" aria-label="Abrir la caja con la llave" hidden>🔑</button>
 
 <header>
   <div class="pre">Calendario de Adviento</div>
@@ -216,6 +253,8 @@
 <main id="grilla" aria-label="Sobres del calendario"></main>
 
 <footer>Un sobre nuevo cada mañana hasta Nochebuena.</footer>
+
+<button type="button" class="cofre" id="cofre"><span class="icono" aria-hidden="true">🔒</span>Juntá los 24 corazones para conseguir la llave</button>
 
 <div class="velo" id="velo" role="dialog" aria-modal="true" aria-labelledby="tituloCarta">
   <article class="carta" id="carta"></article>
@@ -233,7 +272,8 @@
   const HORA_APERTURA = 8; // los sobres se abren a las 8:00 de la mañana
   const hoy = param ? new Date(param.includes("T") ? param : param + "T09:00:00") : new Date();
   const DIAS = window.DIAS || {};
-  const LS = "mili-adviento-abiertos";
+  const LS = "mili-adviento-corazones"; // clave nueva: todos los sobres arrancan cerrados
+  const LS_CAJA = "mili-adviento-caja";
   const abiertos = new Set(JSON.parse(localStorage.getItem(LS) || "[]"));
 
   // --- tiempo juntos ---
@@ -369,17 +409,79 @@
     document.body.style.overflow = "hidden";
     carta.querySelector(".cerrar").focus();
 
-    abiertos.add(n);
-    localStorage.setItem(LS, JSON.stringify([...abiertos]));
-    boton.classList.add("abierto");
-    boton.querySelector(".sello").textContent = "♡";
+    pendiente = { n, boton };
   }
   function cerrar() {
     velo.classList.remove("visible");
     document.body.style.overflow = "";
     carta.querySelectorAll("audio").forEach(a => a.pause());
     carta.innerHTML = "";
+    if (pendiente) juntar(pendiente.n, pendiente.boton);
+    pendiente = null;
   }
+
+  // --- corazones, llave y caja ---
+  const contador = document.getElementById("contador");
+  const llave = document.getElementById("llave");
+  const cofre = document.getElementById("cofre");
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pendiente = null;
+  let mostrados = abiertos.size;
+
+  function pintar() {
+    document.getElementById("cuenta").textContent = `${mostrados} / ${TOTAL}`;
+    const abierta = localStorage.getItem(LS_CAJA) === "si";
+    llave.hidden = mostrados < TOTAL || abierta;
+    if (abierta) mostrarMensaje();
+    else if (mostrados >= TOTAL) {
+      cofre.classList.add("lista");
+      cofre.innerHTML = `<span class="icono" aria-hidden="true">🎁</span>Ya tenés la llave. Tocá para abrir`;
+    }
+  }
+
+  function mostrarMensaje() {
+    cofre.classList.remove("lista");
+    cofre.classList.add("abierta");
+    cofre.innerHTML = `<span class="icono" aria-hidden="true">🎄</span>Feliz Navidad y gracias por todo este tiempo a mi lado. Espero que esto sea eterno.<br>Con mucho amor, tu canim 💗`;
+  }
+
+  function juntar(n, boton) {
+    if (abiertos.has(n)) return;
+    abiertos.add(n);
+    localStorage.setItem(LS, JSON.stringify([...abiertos]));
+    const sello = boton.querySelector(".sello");
+    const desde = sello.getBoundingClientRect();
+    boton.classList.add("abierto");
+    sello.textContent = "♡";
+
+    const llegar = () => {
+      mostrados++;
+      pintar();
+      contador.classList.remove("pum"); void contador.offsetWidth; contador.classList.add("pum");
+    };
+    if (sinMovimiento || !document.body.animate) return llegar();
+
+    const c = document.createElement("span");
+    c.className = "vuela"; c.textContent = "❤"; c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    const hasta = contador.querySelector("i").getBoundingClientRect();
+    const centro = r => [r.left + r.width / 2 - c.offsetWidth / 2, r.top + r.height / 2 - c.offsetHeight / 2];
+    const [x0, y0] = centro(desde), [x1, y1] = centro(hasta);
+    const paso = (x, y, e) => ({ transform: `translate(${x}px, ${y}px) scale(${e})` });
+    c.animate([paso(x0, y0, .6), { ...paso(x0, y0 - 60, 1.7), offset: .3 }, paso(x1, y1, .5)],
+      { duration: 1100, easing: "ease-in-out", fill: "forwards" })
+      .onfinish = () => { c.remove(); llegar(); };
+  }
+
+  function abrirCaja() {
+    if (mostrados < TOTAL || localStorage.getItem(LS_CAJA) === "si") return;
+    llave.hidden = true;
+    cofre.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "center" });
+    setTimeout(() => { localStorage.setItem(LS_CAJA, "si"); pintar(); cofre.scrollIntoView({ block: "center" }); }, sinMovimiento ? 0 : 900);
+  }
+  llave.onclick = abrirCaja;
+  cofre.onclick = abrirCaja;
+  pintar();
   velo.addEventListener("click", e => { if (e.target === velo) cerrar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && velo.classList.contains("visible")) cerrar(); });
 
